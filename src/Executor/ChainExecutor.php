@@ -29,9 +29,9 @@ class ChainExecutor
 
         foreach ($handlers as $handler) {
             if ($handler->supports($context)) {
-                $result = $handler->handle($context);
+                $context = $handler->handle($context);
                 if ($breakOnHandle) {
-                    return $result;
+                    return $context;
                 }
             }
         }
